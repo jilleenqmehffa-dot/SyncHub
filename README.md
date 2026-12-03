@@ -18,7 +18,7 @@ make migrate
 cd webapp && npm install && cd ..
 ```
 
-再开两个终端，分别运行 `make api` 和 `make web`。访问 <http://127.0.0.1:5173>，页面应显示“数据库连接：正常”。`make db-up` 等待 PostgreSQL 的健康检查通过；迁移命令在 `server/migrations/` 运行 Goose SQL 迁移。当前基线迁移只创建 Goose 版本记录，业务表从 SPEC-01 开始添加。
+再开两个终端，分别运行 `make api` 和 `make web`。访问 <http://127.0.0.1:5173>，页面应显示“数据库连接：正常”。`make db-up` 等待 PostgreSQL 的健康检查通过；迁移命令在 `server/migrations/` 运行 Goose SQL 迁移。SPEC-01 的首条迁移创建用户、会话、工作区、频道及其成员表。表结构参考 Mattermost 的 Users、Sessions、Teams、TeamMembers、Channels 和 ChannelMembers；SyncHub 使用工作区命名、蛇形字段名和 PostgreSQL 时间类型，不直接导入 Mattermost 实例数据。
 
 `.env.example` 的凭据仅供本地开发。改动 `POSTGRES_USER`、`POSTGRES_PASSWORD` 或 `POSTGRES_DB` 时，也要同步改动 `DATABASE_URL`。数据库端口仅绑定本机。数据保存于 Compose 命名卷 `postgres_data`，`make db-down` 不删除该卷。
 
