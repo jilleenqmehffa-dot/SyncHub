@@ -1,0 +1,6 @@
+.env
+server/.env
+webapp/node_modules/
+webapp/dist/
+webapp/.vite/
+*.log
