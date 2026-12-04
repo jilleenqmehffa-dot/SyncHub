@@ -1,4 +1,4 @@
-.PHONY: db-up db-down db-stop db-logs migrate migrate-down api web test build
+.PHONY: db-up db-down db-stop db-logs migrate migrate-down dev-seed api web test build
 
 db-up:
 	docker compose --env-file .env -f infra/compose.yaml up -d --wait
@@ -17,6 +17,9 @@ migrate:
 
 migrate-down:
 	cd server && set -a && . ../.env && set +a && go run ./cmd/migrate down
+
+dev-seed:
+	cd server && set -a && . ../.env && set +a && SYNCHUB_DEV_SEED=1 go run ./cmd/devseed
 
 api:
 	cd server && set -a && . ../.env && set +a && go run ./cmd/synchub

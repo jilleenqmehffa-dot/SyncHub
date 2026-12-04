@@ -29,7 +29,7 @@ func main() {
 	if addr == "" {
 		addr = ":8080"
 	}
-	server := &http.Server{Addr: addr, Handler: api.Handler(pool), ReadHeaderTimeout: 5 * time.Second}
+	server := &http.Server{Addr: addr, Handler: api.HandlerWithAuth(pool), ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		log.Printf("listening on %s", addr)
 		if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {

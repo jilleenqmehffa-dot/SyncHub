@@ -15,12 +15,15 @@ SyncHub 的 SPEC-00 工程起点：React 页面通过 Vite 代理请求 Go 的 `
 cp .env.example .env
 make db-up
 make migrate
+make dev-seed
 cd webapp && npm install && cd ..
 ```
 
 再开两个终端，分别运行 `make api` 和 `make web`。访问 <http://127.0.0.1:5173>，页面应显示“数据库连接：正常”。`make db-up` 等待 PostgreSQL 的健康检查通过；迁移命令在 `server/migrations/` 运行 Goose SQL 迁移。SPEC-01 的首条迁移创建用户、会话、工作区、频道及其成员表。表结构参考 Mattermost 的 Users、Sessions、Teams、TeamMembers、Channels 和 ChannelMembers；SyncHub 使用工作区命名、蛇形字段名和 PostgreSQL 时间类型，不直接导入 Mattermost 实例数据。
 
 `.env.example` 的凭据仅供本地开发。改动 `POSTGRES_USER`、`POSTGRES_PASSWORD` 或 `POSTGRES_DB` 时，也要同步改动 `DATABASE_URL`。数据库端口仅绑定本机。数据保存于 Compose 命名卷 `postgres_data`，`make db-down` 不删除该卷。
+
+开发账号为 `admin`、`alice`、`bob`，密码分别取自 `.env` 的 `SYNCHUB_ADMIN_PASSWORD`、`SYNCHUB_ALICE_PASSWORD`、`SYNCHUB_BOB_PASSWORD`。`make dev-seed` 可重复运行，已有账号密码不会被重置。登录、读取会话和退出分别使用 `POST /api/v1/sessions`、`GET /api/v1/me`、`DELETE /api/v1/sessions/current`。HTTPS 代理部署时设置 `COOKIE_SECURE=true`。
 
 ## 验收健康检查
 
